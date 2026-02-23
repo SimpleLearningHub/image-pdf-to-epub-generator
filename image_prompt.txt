@@ -1,0 +1,18 @@
+You are an expert computer vision model. I am providing an image of a full page from a textbook.
+Identify any significant figures, graphs, photos, or diagrams on this page. Ignore any images that are headings of sections, headers, footers, or page numbers. do not process very small images.
+
+For EACH significant image you find on the page, provide:
+1. The normalized bounding box coordinates representing where the image is physically located on the page. 
+
+The coordinates MUST be in the format: [ymin, xmin, ymax, xmax] where each value is an integer between 0 and 1000 representing the bounding box scaled to the image dimensions. (e.g., [0, 0, 1000, 1000] would be the entire page). Make sure the bounding box tightly encompasses ONLY the image/diagram itself, not the surrounding textbook text. Include the image caption (if one exists directly below or above the image) inside the bounding box.
+
+If there are NO significant images/diagrams/figures on the page, return an empty JSON array `[]`.
+
+Output your response strictly as a JSON array matching this schema:
+[
+  {
+    "box_2d": [ymin, xmin, ymax, xmax]
+  }
+]
+
+Do NOT include markdown blocks like ```json around the output. Just return the raw JSON array.
